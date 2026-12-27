@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #0b0a0d;
+  --color-steel: #17141c;
+  --color-silver: #b4b0b8;
+  --color-paper: #f6f4f7;
+  --color-pink: #eb2187; /* from the company logo */
+  --color-plum: #35024a; /* the MP lettering in the logo */
+  --color-pink-deep: #b0125f; /* logo pink, darkened enough for text on light backgrounds */
+  --color-ink-soft: #4d4852;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "MP Heading", "Arial Narrow", "Helvetica Neue", sans-serif;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/body.woff") format("woff");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MP Heading";
+  src: url("/fonts/heading-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-lg text-charcoal antialiased; }
+  h1, h2, h3 { @apply font-heading font-bold; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-pink); outline-offset: 3px; }
+  button, select, input[type="file"] { cursor: pointer; }
+  [id] { scroll-margin-top: 5.5rem; }
+  /* Plain sections sit on the page colour, so the curved edges below can copy it. */
+  main > section { background-color: var(--color-paper); }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 lg:py-28; }
+  .field {
+    @apply mt-1.5 block w-full rounded-xl border border-silver bg-white px-3.5 py-3 text-base text-charcoal transition duration-200;
+  }
+  .field:focus { box-shadow: 0 0 0 4px rgb(235 33 135 / 0.18); border-color: var(--color-pink); }
+  .field[aria-invalid="true"] { @apply border-2 border-red-700; }
+  /* Section-view hatching, as on an engineering drawing: marks an empty photo slot. */
+  .hatch {
+    background-image: repeating-linear-gradient(45deg, transparent 0 11px, rgb(174 180 186 / 0.16) 11px 12px);
+  }
+}
+
+/* Soft, curved joins between sections, and between the last section and the footer. */
+main > section + section,
+main + footer { position: relative; }
+main > section + section::before,
+main + footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -2rem;
+  height: 2rem;
+  background-color: inherit;
+  border-radius: 2rem 2rem 0 0;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  main > section + section::before,
+  main + footer::before { top: -3rem; height: 3rem; border-radius: 3rem 3rem 0 0; }
+}
+
+/* A faint pink glow behind dark banners, taken from the logo colour. */
+.hero-glow {
+  background-image: radial-gradient(38rem 20rem at 0% 0%, rgb(235 33 135 / 0.16), transparent 70%);
+}
+
+/* Motion. All of it is small, plays once, and is switched off for visitors who ask for less motion. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.97) translateY(8px); } }
+.rise { animation: rise 0.7s ease-out backwards; }
+.menu-in { animation: rise 0.25s ease-out backwards; }
+dialog[open] { animation: pop 0.25s ease-out; }
+
+/* Scroll reveal: the classes are added by src/lib/reveal.js only when motion is allowed. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out var(--d, 0ms), transform 0.6s ease-out var(--d, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal .tag { opacity: 0; transform: translateY(6px); transition: opacity 0.5s ease-out 0.45s, transform 0.5s ease-out 0.45s; }
+.reveal.is-visible .tag { opacity: 1; transform: none; }
+
+/* Photo zoom on card hover. */
+.card-zoom:hover img,
+.group:hover .card-zoom img { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .reveal, .reveal .tag { opacity: 1 !important; transform: none !important; }
+}

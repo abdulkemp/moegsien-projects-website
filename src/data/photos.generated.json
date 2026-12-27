@@ -1,0 +1,127 @@
+{
+  "IMG_2221": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "IMG_2223": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "IMG_2226": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "IMG_2317": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      640,
+      1280,
+      1536
+    ]
+  },
+  "lathe-long-shaft": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "micrometer-check": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "mill-shaft-coolant": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "mill-shaft-slot": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "roller-blank": {
+    "width": 1353,
+    "height": 640,
+    "widths": [
+      640,
+      1280,
+      1353
+    ]
+  },
+  "roller-machined-1": {
+    "width": 1351,
+    "height": 640,
+    "widths": [
+      640,
+      1280,
+      1351
+    ]
+  },
+  "roller-machined-2": {
+    "width": 1353,
+    "height": 640,
+    "widths": [
+      640,
+      1280,
+      1353
+    ]
+  },
+  "shaft-raw-bar-and-samples": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "shafts-before-after": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "shafts-new-and-samples": {
+    "width": 1932,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  }
+}
